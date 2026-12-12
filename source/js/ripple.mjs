@@ -87,16 +87,16 @@ export function unpair(z, pair, method) {
 
 /**
  * Randomize the order of an array in place, using an optional
- * random number generator.
- * https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle */
+ * random number generator. */
 export function shuffle(elements, rand) {
     if (!rand || !rand.random)
         rand = Math;
-    for (let ii = elements.length; ii; --ii) { // swap at random
-        const jj = Math.floor(rand.random() * ii);
-        const swap = elements[ii - 1];
-        elements[ii - 1] = elements[jj];
-        elements[jj] = swap;
+
+    /* https://en.wikipedia.org/wiki/Fisher-Yates_shuffle */
+    const size = elements.length;
+    for (let ii = 0; ii < size - 1; ++ii) {
+        const jj = ii + Math.floor(rand.random() * (size - ii));
+        [elements[ii], elements[jj]] = [elements[jj], elements[ii]];
     }
     return elements;
 }
