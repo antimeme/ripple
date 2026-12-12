@@ -225,7 +225,7 @@ export default class Editor {
                     const cell = this.#structure.getCell(node);
                     if (cell) {
                         console.log("DEBUG", "add", node);
-                        this.#structure.setCell(node, {});
+                        this.#structure.deleteCell(node);
 
                         if (!undoAction)
                             undoAction = {add: [], remove: []};
